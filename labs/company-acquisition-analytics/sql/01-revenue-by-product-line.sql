@@ -1,0 +1,8 @@
+
+
+SELECT
+    PRODUCTLINE,
+    ROUND(SUM(REVENUE), 2) AS TotalRevenue
+FROM Salesview
+GROUP BY PRODUCTLINE
+ORDER BY TotalRevenue DESC

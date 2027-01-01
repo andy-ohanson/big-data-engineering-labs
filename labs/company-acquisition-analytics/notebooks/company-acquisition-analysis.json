@@ -1,0 +1,1241 @@
+{
+  "paragraphs": [
+    {
+      "text": "%md\n# Big Data Midterm Project\n## Company Acquisition and Revenue Analysis\n\nThis project uses Apache Hadoop, Hive, Spark, and Zeppelin to analyze company revenue and employee salary data.\n\nThe objective is to identify potential acquisition candidates for Uptown Top Ranking Inc.\n\nDatasets:\n1. Company_data.csv\n2. Company_Emp_data.csv\n3. sales_data.csv",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-20T21:58:00+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true
+        },
+        "editorMode": "ace/mode/markdown",
+        "editorHide": true,
+        "tableHide": false
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "<h1>Big Data Midterm Project</h1>\n<h2>Company Acquisition and Revenue Analysis</h2>\n<p>This project uses Apache Hadoop, Hive, Spark, and Zeppelin to analyze company revenue and employee salary data.</p>\n<p>The objective is to identify potential acquisition candidates for Uptown Top Ranking Inc.</p>\n<p>Datasets:</p>\n<ol>\n<li>Company_data.csv</li>\n<li>Company_Emp_data.csv</li>\n<li>sales_data.csv</li>\n</ol>\n"
+          }
+        ]
+      },
+      "apps": [],
+      "id": "20261020-214035_587265602",
+      "dateCreated": "2026-10-20T21:40:35+0000",
+      "dateStarted": "2026-10-20T21:58:00+0000",
+      "dateFinished": "2026-10-20T21:58:00+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "focus": true
+    },
+    {
+      "text": "%md\n#### Load Datasets\n\nLoad the sales and employee datasets into data frames, view the schema for cleaning.\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T16:00:35+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true
+        },
+        "editorMode": "ace/mode/markdown",
+        "editorHide": true,
+        "tableHide": false
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-153250_1106974766",
+      "dateCreated": "2026-10-21T15:32:50+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "dateFinished": "2026-10-21T16:00:35+0000",
+      "dateStarted": "2026-10-21T16:00:35+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "<h4>Load Datasets</h4>\n<p>Load the sales and employee datasets into data frames, view the schema for cleaning.</p>\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%pyspark\n\nsales_df = spark.read.csv(\n    \"hdfs:///midterm/sales/sales_data.csv\", \n    header=True, \n    inferSchema=True\n)\n\nemp_df = spark.read.csv(\n    \"hdfs:///midterm/employees/Company_Emp_data.csv\", \n    header=True, \n    inferSchema=True\n)\n\nprint(\"EMPLOYEE SCHEMA\")\nemp_df.printSchema()\n\nprint(\"SALES SCHEMA\")\nsales_df.printSchema()\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T16:00:46+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false
+        },
+        "editorMode": "ace/mode/python"
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "EMPLOYEE SCHEMA\nroot\n |-- Emp ID: integer (nullable = true)\n |-- Name Prefix: string (nullable = true)\n |-- First Name: string (nullable = true)\n |-- Middle Initial: string (nullable = true)\n |-- Last Name: string (nullable = true)\n |-- Gender: string (nullable = true)\n |-- E Mail: string (nullable = true)\n |-- Father's Name: string (nullable = true)\n |-- Mother's Name: string (nullable = true)\n |-- Mother's Maiden Name: string (nullable = true)\n |-- Date of Birth: string (nullable = true)\n |-- Time of Birth: string (nullable = true)\n |-- Age in Yrs.: double (nullable = true)\n |-- Weight in Kgs.: integer (nullable = true)\n |-- Date of Joining: string (nullable = true)\n |-- Quarter of Joining: string (nullable = true)\n |-- Half of Joining: string (nullable = true)\n |-- Year of Joining: integer (nullable = true)\n |-- Month of Joining: integer (nullable = true)\n |-- Month Name of Joining: string (nullable = true)\n |-- Short Month: string (nullable = true)\n |-- Day of Joining: integer (nullable = true)\n |-- DOW of Joining: string (nullable = true)\n |-- Short DOW: string (nullable = true)\n |-- Age in Company (Years): double (nullable = true)\n |-- Salary: integer (nullable = true)\n |-- Last % Hike: string (nullable = true)\n |-- SSN: string (nullable = true)\n |-- Phone No. : string (nullable = true)\n |-- Place Name: string (nullable = true)\n |-- County: string (nullable = true)\n |-- City: string (nullable = true)\n |-- State: string (nullable = true)\n |-- Zip: integer (nullable = true)\n |-- Region: string (nullable = true)\n |-- User Name: string (nullable = true)\n |-- Password: string (nullable = true)\n |-- _c37: string (nullable = true)\n |-- CompanyID: integer (nullable = true)\n\nSALES SCHEMA\nroot\n |-- ORDERNUMBER: integer (nullable = true)\n |-- QUANTITYORDERED: integer (nullable = true)\n |-- PRICEEACH: double (nullable = true)\n |-- ORDERLINENUMBER: integer (nullable = true)\n |-- SALES: double (nullable = true)\n |-- REVENUE: integer (nullable = true)\n |-- ORDERDATE: string (nullable = true)\n |-- STATUS: string (nullable = true)\n |-- QTR_ID: integer (nullable = true)\n |-- MONTH_ID: integer (nullable = true)\n |-- YEAR_ID: integer (nullable = true)\n |-- PRODUCTLINE: string (nullable = true)\n |-- MSRP: integer (nullable = true)\n |-- PRODUCTCODE: string (nullable = true)\n |-- CUSTOMERNAME: string (nullable = true)\n |-- PHONE: string (nullable = true)\n |-- ADDRESSLINE1: string (nullable = true)\n |-- ADDRESSLINE2: string (nullable = true)\n |-- CITY: string (nullable = true)\n |-- STATE: string (nullable = true)\n |-- POSTALCODE: string (nullable = true)\n |-- COUNTRY: string (nullable = true)\n |-- TERRITORY: string (nullable = true)\n |-- CONTACTLASTNAME: string (nullable = true)\n |-- CONTACTFIRSTNAME: string (nullable = true)\n |-- DEALSIZE: string (nullable = true)\n |-- CompanyID: integer (nullable = true)\n\n"
+          }
+        ]
+      },
+      "apps": [],
+      "id": "20261020-215800_757787993",
+      "dateCreated": "2026-10-20T21:58:00+0000",
+      "dateStarted": "2026-10-21T16:00:47+0000",
+      "dateFinished": "2026-10-21T16:00:47+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500
+    },
+    {
+      "text": "%md\n#### Clean the DataFrames\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T16:03:33+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true
+        },
+        "editorMode": "ace/mode/markdown",
+        "editorHide": true,
+        "tableHide": false
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-153125_1378409664",
+      "dateCreated": "2026-10-21T15:31:25+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "dateFinished": "2026-10-21T16:03:33+0000",
+      "dateStarted": "2026-10-21T16:03:33+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "<h4>Clean the DataFrames</h4>\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%pyspark\nfrom pyspark.sql.functions import col\n\n# Remove invalid sales records\nsales_df = sales_df.filter(\n    col(\"ORDERNUMBER\").isNotNull() &\n    col(\"CompanyID\").isNotNull() &\n    col(\"REVENUE\").isNotNull() &\n    col(\"PRODUCTLINE\").isNotNull()\n    )\n\n# keep only fields needed for employee analysis\nemp_df = emp_df.select(\n    col(\"Emp ID\").alias(\"EmpID\"),\n    col(\"First Name\").alias(\"FirstName\"),\n    col(\"Last Name\").alias(\"LastName\"),\n    col(\"Salary\"),\n    col(\"CompanyID\")\n    )\n\n\nprint(\"Valid sales records:\", sales_df.count())\nprint(\"Employee records:\", emp_df.count())\nsales_df.show(5)\nemp_df.show(5)",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T16:18:20+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "python"
+        },
+        "editorMode": "ace/mode/python"
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "('Valid sales records:', 2823)\n('Employee records:', 249)\n+-----------+---------------+---------+---------------+-------+-------+---------------+-------+------+--------+-------+-----------+----+-----------+--------------------+----------------+--------------------+------------+-------------+-----+----------+-------+---------+---------------+----------------+--------+---------+\n|ORDERNUMBER|QUANTITYORDERED|PRICEEACH|ORDERLINENUMBER|  SALES|REVENUE|      ORDERDATE| STATUS|QTR_ID|MONTH_ID|YEAR_ID|PRODUCTLINE|MSRP|PRODUCTCODE|        CUSTOMERNAME|           PHONE|        ADDRESSLINE1|ADDRESSLINE2|         CITY|STATE|POSTALCODE|COUNTRY|TERRITORY|CONTACTLASTNAME|CONTACTFIRSTNAME|DEALSIZE|CompanyID|\n+-----------+---------------+---------+---------------+-------+-------+---------------+-------+------+--------+-------+-----------+----+-----------+--------------------+----------------+--------------------+------------+-------------+-----+----------+-------+---------+---------------+----------------+--------+---------+\n| [redacted]|             30|     95.7|              2| 2871.0|2871000| 2/24/2003 0:00|Shipped|     1|       2|   2003|Motorcycles|  95|   S10_1678|          [redacted]|      [redacted]|          [redacted]|  [redacted]|   [redacted]|[redacted]|[redacted]|[redacted]|[redacted]|     [redacted]|      [redacted]|   Small|        7|\n| [redacted]|             34|    81.35|              5| 2765.9|2765900|  5/7/2003 0:00|Shipped|     2|       5|   2003|Motorcycles|  95|   S10_1678|          [redacted]|      [redacted]|          [redacted]|  [redacted]|   [redacted]|[redacted]|[redacted]|[redacted]|[redacted]|     [redacted]|      [redacted]|   Small|       14|\n| [redacted]|             41|    94.74|              2|3884.34|3884340|  7/1/2003 0:00|Shipped|     3|       7|   2003|Motorcycles|  95|   S10_1678|          [redacted]|      [redacted]|          [redacted]|  [redacted]|   [redacted]|[redacted]|[redacted]|[redacted]|[redacted]|     [redacted]|      [redacted]|  Medium|        4|\n| [redacted]|             45|    83.26|              6| 3746.7|3746700| 8/25/2003 0:00|Shipped|     3|       8|   2003|Motorcycles|  95|   S10_1678|          [redacted]|      [redacted]|          [redacted]|  [redacted]|   [redacted]|[redacted]|[redacted]|[redacted]|[redacted]|     [redacted]|      [redacted]|  Medium|        1|\n| [redacted]|             49|    100.0|             14|5205.27|5205270|10/10/2003 0:00|Shipped|     4|      10|   2003|Motorcycles|  95|   S10_1678|          [redacted]|      [redacted]|          [redacted]|  [redacted]|   [redacted]|[redacted]|[redacted]|[redacted]|[redacted]|     [redacted]|      [redacted]|  Medium|       13|\n+-----------+---------------+---------+---------------+-------+-------+---------------+-------+------+--------+-------+-----------+----+-----------+--------------------+----------------+--------------------+------------+-------------+-----+----------+-------+---------+---------------+----------------+--------+---------+\nonly showing top 5 rows\n\n+------+---------+---------+------+---------+\n| EmpID|FirstName| LastName|Salary|CompanyID|\n+------+---------+---------+------+---------+\n|[redacted]|[redacted]|[redacted]|[redacted]|        1|\n|[redacted]|[redacted]|[redacted]|[redacted]|        3|\n|[redacted]|[redacted]|[redacted]|[redacted]|       13|\n|[redacted]|[redacted]|[redacted]|[redacted]|       10|\n|[redacted]|[redacted]|[redacted]|[redacted]|       11|\n+------+---------+---------+------+---------+\nonly showing top 5 rows\n\n"
+          }
+        ]
+      },
+      "apps": [],
+      "id": "20261020-220908_1065414370",
+      "dateCreated": "2026-10-20T22:09:08+0000",
+      "dateStarted": "2026-10-21T16:18:21+0000",
+      "dateFinished": "2026-10-21T16:18:22+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500
+    },
+    {
+      "text": "%md\n#### Creat the SQL temporary views\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T16:22:04+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true
+        },
+        "editorMode": "ace/mode/markdown",
+        "editorHide": true,
+        "tableHide": false
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-162049_1977925494",
+      "dateCreated": "2026-10-21T16:20:49+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "focus": true,
+      "dateFinished": "2026-10-21T16:22:04+0000",
+      "dateStarted": "2026-10-21T16:22:04+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "<h4>Creat the SQL temporary views</h4>\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%pyspark\n\nsales_df.createOrReplaceTempView(\"Salesview\")\nemp_df.createOrReplaceTempView(\"Empview\")\n\nprint(\"Salesview and Empview created successfully\")",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T16:26:16+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false
+        },
+        "editorMode": "ace/mode/python"
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-162256_808431351",
+      "dateCreated": "2026-10-21T16:22:56+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "focus": true,
+      "dateFinished": "2026-10-21T16:26:16+0000",
+      "dateStarted": "2026-10-21T16:26:16+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "Salesview and Empview created successfully\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%sql\nSELECT * FROM Salesview LIMIT 5\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T16:28:12+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "sql",
+          "editOnDblClick": false
+        },
+        "editorMode": "ace/mode/sql"
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-162705_1465516294",
+      "dateCreated": "2026-10-21T16:27:05+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "focus": true,
+      "dateFinished": "2026-10-21T16:28:12+0000",
+      "dateStarted": "2026-10-21T16:28:12+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "ORDERNUMBER\tQUANTITYORDERED\tPRICEEACH\tORDERLINENUMBER\tSALES\tREVENUE\tORDERDATE\tSTATUS\tQTR_ID\tMONTH_ID\tYEAR_ID\tPRODUCTLINE\tMSRP\tPRODUCTCODE\tCUSTOMERNAME\tPHONE\tADDRESSLINE1\tADDRESSLINE2\tCITY\tSTATE\tPOSTALCODE\tCOUNTRY\tTERRITORY\tCONTACTLASTNAME\tCONTACTFIRSTNAME\tDEALSIZE\tCompanyID\n[redacted]\t30\t95.7\t2\t2871.0\t2871000\t2/24/2003 0:00\tShipped\t1\t2\t2003\tMotorcycles\t95\tS10_1678\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\tSmall\t7\n[redacted]\t34\t81.35\t5\t2765.9\t2765900\t5/7/2003 0:00\tShipped\t2\t5\t2003\tMotorcycles\t95\tS10_1678\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\tSmall\t14\n[redacted]\t41\t94.74\t2\t3884.34\t3884340\t7/1/2003 0:00\tShipped\t3\t7\t2003\tMotorcycles\t95\tS10_1678\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\tMedium\t4\n[redacted]\t45\t83.26\t6\t3746.7\t3746700\t8/25/2003 0:00\tShipped\t3\t8\t2003\tMotorcycles\t95\tS10_1678\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\tMedium\t1\n[redacted]\t49\t100.0\t14\t5205.27\t5205270\t10/10/2003 0:00\tShipped\t4\t10\t2003\tMotorcycles\t95\tS10_1678\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\t[redacted]\tMedium\t13\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%sql\n\nSELECT * FROM Empview LIMIT 5",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T16:28:58+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "sql"
+        },
+        "editorMode": "ace/mode/sql"
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-162830_1010171309",
+      "dateCreated": "2026-10-21T16:28:30+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "focus": true,
+      "dateFinished": "2026-10-21T16:28:58+0000",
+      "dateStarted": "2026-10-21T16:28:58+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "EmpID\tFirstName\tLastName\tSalary\tCompanyID\n[redacted]\t[redacted]\t[redacted]\t[redacted]\t1\n[redacted]\t[redacted]\t[redacted]\t[redacted]\t3\n[redacted]\t[redacted]\t[redacted]\t[redacted]\t13\n[redacted]\t[redacted]\t[redacted]\t[redacted]\t10\n[redacted]\t[redacted]\t[redacted]\t[redacted]\t11\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%md\n#### Access the Hive Company table\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T16:35:22+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true
+        },
+        "editorMode": "ace/mode/markdown",
+        "editorHide": true,
+        "tableHide": false
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-163335_1268954223",
+      "dateCreated": "2026-10-21T16:33:35+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "focus": true,
+      "dateFinished": "2026-10-21T16:35:22+0000",
+      "dateStarted": "2026-10-21T16:35:22+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "<h4>Access the Hive Company table</h4>\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%pyspark\n\ncompany_df = spark.table(\"default.company\")\ncompany_df.printSchema()\ncompany_df.show(5)\ncompany_df.createOrReplaceTempView(\"Companyview\")\n\nprint(\"Companyview created successfully\")",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T16:57:37+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "python"
+        },
+        "editorMode": "ace/mode/python"
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-143735_696828558",
+      "dateCreated": "2026-10-21T14:37:35+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "dateFinished": "2026-10-21T16:57:39+0000",
+      "dateStarted": "2026-10-21T16:57:37+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "root\n |-- companyid: integer (nullable = true)\n |-- name: string (nullable = true)\n\n+---------+----------------+\n|companyid|            name|\n+---------+----------------+\n|     null|           Name |\n|        1| British Leyland|\n|        2|Marks and Sparks|\n|        3|         Marconi|\n|        4|         Triumph|\n+---------+----------------+\nonly showing top 5 rows\n\nCompanyview created successfully\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%sql\nSELECT * FROM Companyview LIMIT 5\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T17:04:07+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "sql",
+          "editOnDblClick": false
+        },
+        "editorMode": "ace/mode/sql"
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-165544_2063177598",
+      "dateCreated": "2026-10-21T16:55:44+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "focus": true,
+      "dateFinished": "2026-10-21T17:04:08+0000",
+      "dateStarted": "2026-10-21T17:04:08+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "companyid\tname\nnull\tName \n1\tBritish Leyland\n2\tMarks and Sparks\n3\tMarconi\n4\tTriumph\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%md\n### Analysis 1: Total Renvenue by Product Line\n\nThis analysis calculates the cummulative revenue generated by each product line across all companies.\n\nThe objective is to identify the product categories contributing the most revenue and help [redacted] evaluate potential acquisition opportunities.\n\nThe results are presented using a pie chart.",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T17:23:30+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true
+        },
+        "editorMode": "ace/mode/markdown",
+        "editorHide": true,
+        "tableHide": false
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-170407_1188994829",
+      "dateCreated": "2026-10-21T17:04:07+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "focus": true,
+      "dateFinished": "2026-10-21T17:23:30+0000",
+      "dateStarted": "2026-10-21T17:23:30+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "<h3>Analysis 1: Total Renvenue by Product Line</h3>\n<p>This analysis calculates the cummulative revenue generated by each product line across all companies.</p>\n<p>The objective is to identify the product categories contributing the most revenue and help [redacted] evaluate potential acquisition opportunities.</p>\n<p>The results are presented using a pie chart.</p>\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%sql\n\nSELECT\n    PRODUCTLINE,\n    ROUND(SUM(REVENUE), 2) AS TotalRevenue\nFROM Salesview\nGROUP BY PRODUCTLINE\nORDER BY TotalRevenue DESC\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T17:51:21+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {
+          "0": {
+            "graph": {
+              "mode": "pieChart",
+              "height": 300,
+              "optionOpen": false
+            },
+            "helium": {}
+          }
+        },
+        "editorSetting": {
+          "language": "sql",
+          "editOnDblClick": false
+        },
+        "editorMode": "ace/mode/sql"
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-172300_1193361755",
+      "dateCreated": "2026-10-21T17:23:00+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "focus": true,
+      "dateFinished": "2026-10-21T17:50:52+0000",
+      "dateStarted": "2026-10-21T17:50:51+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "PRODUCTLINE\tTotalRevenue\nClassic Cars\t3919615660\nVintage Cars\t1903150840\nMotorcycles\t1166388340\nTrucks and Buses\t1127789840\nPlanes\t975003570\nShips\t714437130\nTrains\t226243470\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%md\n\n**Interpretation**\n\nThe pie chart illustrates the cumulative revenue generated by seven product lines across the companies.\n\nClassic Cars contributes the largest proportion of total revenue, followed by Vintage Cars. Motorcycles and Trucks and Buses also contribute notable revenue, while Trains generates the smallest share.\n\nThese findings suggest that Classic Cars and Vintage Cars are important product categories for Uptown Top Rankong Inc. to investigate when evaluating potential acquistions. However, revenue alone does not establish profitability, so additional analysis is necessary.",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T19:14:50+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true
+        },
+        "editorMode": "ace/mode/markdown",
+        "editorHide": true,
+        "tableHide": false
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-173301_1773393841",
+      "dateCreated": "2026-10-21T17:33:01+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "focus": true,
+      "dateFinished": "2026-10-21T19:14:50+0000",
+      "dateStarted": "2026-10-21T19:14:50+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "<p><strong>Interpretation</strong></p>\n<p>The pie chart illustrates the cumulative revenue generated by seven product lines across the companies.</p>\n<p>Classic Cars contributes the largest proportion of total revenue, followed by Vintage Cars. Motorcycles and Trucks and Buses also contribute notable revenue, while Trains generates the smallest share.</p>\n<p>These findings suggest that Classic Cars and Vintage Cars are important product categories for Uptown Top Rankong Inc. to investigate when evaluating potential acquistions. However, revenue alone does not establish profitability, so additional analysis is necessary.</p>\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%md\n\n### Analysis 2: Sales by Company and Product Line\n\nThis analysis compares total sales across companies and product lines.\n\nA line chart will display company names on the X-axis, total sales on the Y-axis, and a seperate colored line for each product line.\n\nThe objective is to identify companies with strong sales performance in different product categories\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T18:22:50+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true
+        },
+        "editorMode": "ace/mode/markdown",
+        "editorHide": true,
+        "tableHide": false
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-180257_1845474413",
+      "dateCreated": "2026-10-21T18:02:57+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "focus": true,
+      "dateFinished": "2026-10-21T18:22:50+0000",
+      "dateStarted": "2026-10-21T18:22:50+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "<h3>Analysis 2: Sales by Company and Product Line</h3>\n<p>This analysis compares total sales across companies and product lines.</p>\n<p>A line chart will display company names on the X-axis, total sales on the Y-axis, and a seperate colored line for each product line.</p>\n<p>The objective is to identify companies with strong sales performance in different product categories</p>\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%sql\n\nSELECT \n    c.Name AS CompanyName,\n    s.PRODUCTLINE,\n    ROUND(SUM(s.SALES), 2) AS TotalSales\nFROM Salesview s\nJOIN Companyview c\n    ON s.CompanyID = c.CompanyID\nGROUP BY\n    c.Name,\n    s.PRODUCTLINE\nORDER BY\n    c.Name,\n    s.PRODUCTLINE\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T18:39:14+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {
+          "0": {
+            "graph": {
+              "mode": "lineChart",
+              "height": 300,
+              "optionOpen": true,
+              "setting": {
+                "lineChart": {}
+              },
+              "commonSetting": {},
+              "keys": [
+                {
+                  "name": "CompanyName",
+                  "index": 0,
+                  "aggr": "sum"
+                }
+              ],
+              "groups": [
+                {
+                  "name": "PRODUCTLINE",
+                  "index": 1,
+                  "aggr": "sum"
+                }
+              ],
+              "values": [
+                {
+                  "name": "TotalSales",
+                  "index": 2,
+                  "aggr": "sum"
+                }
+              ]
+            },
+            "helium": {}
+          }
+        },
+        "editorSetting": {
+          "language": "sql",
+          "editOnDblClick": false
+        },
+        "editorMode": "ace/mode/sql"
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-181121_1200036145",
+      "dateCreated": "2026-10-21T18:11:21+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "focus": true,
+      "dateFinished": "2026-10-21T18:33:01+0000",
+      "dateStarted": "2026-10-21T18:33:00+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "CompanyName\tPRODUCTLINE\tTotalSales\nBishen Singh Bedi Stores\tClassic Cars\t234116.54\nBishen Singh Bedi Stores\tMotorcycles\t56978.88\nBishen Singh Bedi Stores\tPlanes\t82991.13\nBishen Singh Bedi Stores\tShips\t37415.25\nBishen Singh Bedi Stores\tTrains\t18322.41\nBishen Singh Bedi Stores\tTrucks and Buses\t95495.83\nBishen Singh Bedi Stores\tVintage Cars\t110161.45\nBlackwell Inc\tClassic Cars\t276967.21\nBlackwell Inc\tMotorcycles\t63597.78\nBlackwell Inc\tPlanes\t111660.56\nBlackwell Inc\tShips\t65169.58\nBlackwell Inc\tTrains\t12555.41\nBlackwell Inc\tTrucks and Buses\t66919.57\nBlackwell Inc\tVintage Cars\t137714.96\nBraveheart Manufacturing\tClassic Cars\t295770.46\nBraveheart Manufacturing\tMotorcycles\t41565.91\nBraveheart Manufacturing\tPlanes\t80920.56\nBraveheart Manufacturing\tShips\t55560.07\nBraveheart Manufacturing\tTrains\t20537.04\nBraveheart Manufacturing\tTrucks and Buses\t62830.27\nBraveheart Manufacturing\tVintage Cars\t101954.36\nBritish Leyland\tClassic Cars\t231087.02\nBritish Leyland\tMotorcycles\t110578.17\nBritish Leyland\tPlanes\t49803.8\nBritish Leyland\tShips\t28807.23\nBritish Leyland\tTrains\t11454.02\nBritish Leyland\tTrucks and Buses\t68624.44\nBritish Leyland\tVintage Cars\t126590.07\nBritish Petroleum\tClassic Cars\t268251.33\nBritish Petroleum\tMotorcycles\t79277.46\nBritish Petroleum\tPlanes\t61328.93\nBritish Petroleum\tShips\t56697.04\nBritish Petroleum\tTrains\t23713.22\nBritish Petroleum\tTrucks and Buses\t88756.74\nBritish Petroleum\tVintage Cars\t133525.04\nGregory Issacs Enterprises\tClassic Cars\t228482.96\nGregory Issacs Enterprises\tMotorcycles\t76147.47\nGregory Issacs Enterprises\tPlanes\t45745.18\nGregory Issacs Enterprises\tShips\t32771.72\nGregory Issacs Enterprises\tTrains\t7389.2\nGregory Issacs Enterprises\tTrucks and Buses\t51795.18\nGregory Issacs Enterprises\tVintage Cars\t152552.71\nHumber Technology Group \tClassic Cars\t325472.51\nHumber Technology Group \tMotorcycles\t67396.83\nHumber Technology Group \tPlanes\t67262.44\nHumber Technology Group \tShips\t46219.95\nHumber Technology Group \tTrains\t8515.07\nHumber Technology Group \tTrucks and Buses\t60478.23\nHumber Technology Group \tVintage Cars\t110461.16\nMarconi\tClassic Cars\t226361.08\nMarconi\tMotorcycles\t66281.36\nMarconi\tPlanes\t55982.84\nMarconi\tShips\t50453.79\nMarconi\tTrains\t10628.02\nMarconi\tTrucks and Buses\t77629.2\nMarconi\tVintage Cars\t135534.31\nMarks and Sparks\tClassic Cars\t289044.37\nMarks and Sparks\tMotorcycles\t89728.39\nMarks and Sparks\tPlanes\t59670.63\nMarks and Sparks\tShips\t36427.46\nMarks and Sparks\tTrains\t23892.71\nMarks and Sparks\tTrucks and Buses\t76793.57\nMarks and Sparks\tVintage Cars\t106603.47\nModi Enterprises\tClassic Cars\t306394.77\nModi Enterprises\tMotorcycles\t71324.18\nModi Enterprises\tPlanes\t66426.35\nModi Enterprises\tShips\t51327.28\nModi Enterprises\tTrains\t20952.25\nModi Enterprises\tTrucks and Buses\t76376.65\nModi Enterprises\tVintage Cars\t144654.0\nPele Rivelleno Inc\tClassic Cars\t277683.12\nPele Rivelleno Inc\tMotorcycles\t113990.55\nPele Rivelleno Inc\tPlanes\t62203.86\nPele Rivelleno Inc\tShips\t44416.38\nPele Rivelleno Inc\tTrains\t10351.84\nPele Rivelleno Inc\tTrucks and Buses\t92004.35\nPele Rivelleno Inc\tVintage Cars\t111690.11\nRaliegh Inc\tClassic Cars\t238720.85\nRaliegh Inc\tMotorcycles\t88215.81\nRaliegh Inc\tPlanes\t66070.22\nRaliegh Inc\tShips\t45258.35\nRaliegh Inc\tTrains\t5297.47\nRaliegh Inc\tTrucks and Buses\t48967.39\nRaliegh Inc\tVintage Cars\t128633.85\nRolls Royce\tClassic Cars\t222173.81\nRolls Royce\tMotorcycles\t88046.54\nRolls Royce\tPlanes\t23210.55\nRolls Royce\tShips\t44588.4\nRolls Royce\tTrains\t18445.03\nRolls Royce\tTrucks and Buses\t79478.81\nRolls Royce\tVintage Cars\t141242.74\nTallawah Mechanics\tClassic Cars\t262762.69\nTallawah Mechanics\tMotorcycles\t57319.72\nTallawah Mechanics\tPlanes\t67701.14\nTallawah Mechanics\tShips\t48869.01\nTallawah Mechanics\tTrains\t22517.87\nTallawah Mechanics\tTrucks and Buses\t93583.72\nTallawah Mechanics\tVintage Cars\t121694.09\nTriumph\tClassic Cars\t236326.94\nTriumph\tMotorcycles\t95939.29\nTriumph\tPlanes\t74025.38\nTriumph\tShips\t70455.62\nTriumph\tTrains\t11671.91\nTriumph\tTrucks and Buses\t88055.89\nTriumph\tVintage Cars\t140138.52\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%md\n\n**Interpretation:** \n\nThe line chart compares total sales across companies, with each product line represented by a different color.\n\nClassic Cars demostrates strong sales performance  across several companies, while other product lines contribute varing amounts.\n\nThe results highlight differences in company performance across product categories and help identify organizations for further acquisition analysis.",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T21:43:28+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true
+        },
+        "editorMode": "ace/mode/markdown",
+        "editorHide": true,
+        "tableHide": false
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-181434_108936485",
+      "dateCreated": "2026-10-21T18:14:34+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "focus": true,
+      "dateFinished": "2026-10-21T21:43:28+0000",
+      "dateStarted": "2026-10-21T21:43:28+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "<p><strong>Interpretation:</strong></p>\n<p>The line chart compares total sales across companies, with each product line represented by a different color.</p>\n<p>Classic Cars demostrates strong sales performance  across several companies, while other product lines contribute varing amounts.</p>\n<p>The results highlight differences in company performance across product categories and help identify organizations for further acquisition analysis.</p>\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%md\n\n### Analysis 3: Revenue from Car-Like Vehicles\n\nThis analysis evaluates revenue generated from classic cars and Vintage Cars across different companies.\n\nThe objective is to identify companies with the highest revenue in these vehicle categories.\n\nThe results are presented in a bar chart ordered from highest to lowest revenue.\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T18:59:53+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true
+        },
+        "editorMode": "ace/mode/markdown",
+        "editorHide": true,
+        "tableHide": false
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-184205_137399072",
+      "dateCreated": "2026-10-21T18:42:05+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "focus": true,
+      "dateFinished": "2026-10-21T18:59:53+0000",
+      "dateStarted": "2026-10-21T18:59:53+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "<h3>Analysis 3: Revenue from Car-Like Vehicles</h3>\n<p>This analysis evaluates revenue generated from classic cars and Vintage Cars across different companies.</p>\n<p>The objective is to identify companies with the highest revenue in these vehicle categories.</p>\n<p>The results are presented in a bar chart ordered from highest to lowest revenue.</p>\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%sql\n\nSELECT\n    c.Name AS CompanyName,\n    ROUND(SUM(s.REVENUE), 2) AS CarRevenue\nFROM Salesview s\nJOIN Companyview c\n    ON s.CompanyID = c.CompanyID\nWHERE s.PRODUCTLINE IN (\n    'Classic Cars',\n    'Vintage Cars'\n)\nGROUP BY c.Name\nORDER BY CarRevenue DESC\n\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T19:10:49+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {
+          "0": {
+            "graph": {
+              "mode": "multiBarChart",
+              "height": 300,
+              "optionOpen": true,
+              "setting": {
+                "pieChart": {}
+              },
+              "commonSetting": {},
+              "keys": [
+                {
+                  "name": "CompanyName",
+                  "index": 0,
+                  "aggr": "sum"
+                }
+              ],
+              "groups": [],
+              "values": [
+                {
+                  "name": "CarRevenue",
+                  "index": 1,
+                  "aggr": "sum"
+                }
+              ]
+            },
+            "helium": {}
+          }
+        },
+        "editorSetting": {
+          "language": "sql",
+          "editOnDblClick": false
+        },
+        "editorMode": "ace/mode/sql"
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-185620_898049588",
+      "dateCreated": "2026-10-21T18:56:20+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "focus": true,
+      "dateFinished": "2026-10-21T19:05:11+0000",
+      "dateStarted": "2026-10-21T19:05:10+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "CompanyName\tCarRevenue\nModi Enterprises\t451048770\nHumber Technology Group \t435933670\nBlackwell Inc\t414682170\nBritish Petroleum\t401776370\nBraveheart Manufacturing\t397724820\nMarks and Sparks\t395647840\nPele Rivelleno Inc\t389373230\nTallawah Mechanics\t384456780\nGregory Issacs Enterprises\t381035670\nTriumph\t376465460\nRaliegh Inc\t367354700\nRolls Royce\t363416550\nMarconi\t361895390\nBritish Leyland\t357677090\nBishen Singh Bedi Stores\t344277990\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%md\n**Interpretation**\n\nThis analysis evaluates the total revenue generated from Classic Cars and Vintage Cars across the 15 companies.\n\nThe bar chart ranks companies acording to thier combined revenue from these two product lines, from highest to lowest.\n\nCompanies generating higher revenue in these categories may be attractive candidates for further acquistion analysis. However, additional factors such as employee salary expenses, operating cost, and profitabilty should be evaluated before making an acquisition decision\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T19:28:44+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true
+        },
+        "editorMode": "ace/mode/markdown",
+        "editorHide": true,
+        "tableHide": false
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-190510_666827297",
+      "dateCreated": "2026-10-21T19:05:10+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "focus": true,
+      "dateFinished": "2026-10-21T19:28:44+0000",
+      "dateStarted": "2026-10-21T19:28:44+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "<p><strong>Interpretation</strong></p>\n<p>This analysis evaluates the total revenue generated from Classic Cars and Vintage Cars across the 15 companies.</p>\n<p>The bar chart ranks companies acording to thier combined revenue from these two product lines, from highest to lowest.</p>\n<p>Companies generating higher revenue in these categories may be attractive candidates for further acquistion analysis. However, additional factors such as employee salary expenses, operating cost, and profitabilty should be evaluated before making an acquisition decision</p>\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%md\n### Analysis 4: Salary-to-Revenue Percentage by Company\n\nThis analysis cslculates the percentage of total employee salary expenses relative to total revenue for each company.\n\nThe objective is to identify companies with lower salary costs compared to thier revenue.\n\nThe results are presented in a bar chart, ordered from the lowest percentage to the highest.",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T19:40:20+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true
+        },
+        "editorMode": "ace/mode/markdown",
+        "editorHide": true,
+        "tableHide": false
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-192827_1020896159",
+      "dateCreated": "2026-10-21T19:28:27+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "focus": true,
+      "dateFinished": "2026-10-21T19:40:20+0000",
+      "dateStarted": "2026-10-21T19:40:20+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "<h3>Analysis 4: Salary-to-Revenue Percentage by Company</h3>\n<p>This analysis cslculates the percentage of total employee salary expenses relative to total revenue for each company.</p>\n<p>The objective is to identify companies with lower salary costs compared to thier revenue.</p>\n<p>The results are presented in a bar chart, ordered from the lowest percentage to the highest.</p>\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%sql\nSELECT\n    c.Name AS CompanyName,\n    ROUND(e.TotalSalary, 2) AS TotalSalary,\n    ROUND(s.TotalRevenue, 2) AS TotalRevenue,\n    ROUND(\n        (e.TotalSalary / s.TotalRevenue) *100,\n        4\n    ) AS SalaryRevenuePct\nFROM Companyview c\nJOIN (\n    SELECT\n        CompanyID,\n        SUM(Salary) AS TotalSalary\n        FROM Empview\n        GROUP BY CompanyID\n) e\n    ON c.CompanyID = e.CompanyID\nJOIN (\n    SELECT \n        CompanyID,\n        SUM(REVENUE) AS TotalRevenue\n    FROM Salesview\n    GROUP BY CompanyID\n) s\n    ON c.CompanyID = s.CompanyID\nWHERE s.TotalRevenue > 0\nORDER BY SalaryRevenuePct ASC\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T20:07:27+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {
+          "0": {
+            "graph": {
+              "mode": "multiBarChart",
+              "height": 300,
+              "optionOpen": true,
+              "setting": {
+                "multiBarChart": {}
+              },
+              "commonSetting": {},
+              "keys": [
+                {
+                  "name": "CompanyName",
+                  "index": 0,
+                  "aggr": "sum"
+                }
+              ],
+              "groups": [],
+              "values": [
+                {
+                  "name": "SalaryRevenuePct",
+                  "index": 3,
+                  "aggr": "sum"
+                }
+              ]
+            },
+            "helium": {}
+          }
+        },
+        "editorSetting": {
+          "language": "sql",
+          "editOnDblClick": false
+        },
+        "editorMode": "ace/mode/sql"
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-194020_1291171661",
+      "dateCreated": "2026-10-21T19:40:20+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "focus": true,
+      "dateFinished": "2026-10-21T20:06:44+0000",
+      "dateStarted": "2026-10-21T20:06:41+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "CompanyName\tTotalSalary\tTotalRevenue\tSalaryRevenuePct\nBlackwell Inc\t1415705\t734585070\t0.1927\nMarks and Sparks\t1525831\t682160600\t0.2237\nGregory Issacs Enterprises\t1409100\t594884420\t0.2369\nTriumph\t1791709\t716613550\t0.25\nBritish Petroleum\t1892340\t711549760\t0.2659\nBritish Leyland\t1816567\t626944750\t0.2897\nModi Enterprises\t2184498\t737455480\t0.2962\nBraveheart Manufacturing\t2004771\t659138670\t0.3042\nPele Rivelleno Inc\t2221650\t712340210\t0.3119\nTallawah Mechanics\t2143804\t674448240\t0.3179\nRolls Royce\t2003352\t617185880\t0.3246\nHumber Technology Group \t2412984\t685806190\t0.3518\nBishen Singh Bedi Stores\t2544728\t635481490\t0.4004\nMarconi\t2495695\t622870600\t0.4007\nRaliegh Inc\t2637576\t621163940\t0.4246\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%md\n**Interpretation**\n\nThe analysis compares total employee salaries against total revenue for each company.\n\nBlackwell Inc has the lowest salary-to-revenue ratio, aproximately 0.193%, indicating that its recorded salary expenses represent a relatively small proportion of revenue.\n\nCompanies with lower salary-to-revenue percentages may demonstrate greater payroll cost efficiency.\n\nHowever, this ratio alone does not establish profitability, because other expenses and financial obligations are not included in the calculation.\n\n\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T20:17:44+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true
+        },
+        "editorMode": "ace/mode/markdown",
+        "editorHide": true,
+        "tableHide": false
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-200641_708112563",
+      "dateCreated": "2026-10-21T20:06:41+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "focus": true,
+      "dateFinished": "2026-10-21T20:17:44+0000",
+      "dateStarted": "2026-10-21T20:17:44+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "<p><strong>Interpretation</strong></p>\n<p>The analysis compares total employee salaries against total revenue for each company.</p>\n<p>Blackwell Inc has the lowest salary-to-revenue ratio, aproximately 0.193%, indicating that its recorded salary expenses represent a relatively small proportion of revenue.</p>\n<p>Companies with lower salary-to-revenue percentages may demonstrate greater payroll cost efficiency.</p>\n<p>However, this ratio alone does not establish profitability, because other expenses and financial obligations are not included in the calculation.</p>\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%md\n\n### Analysis 5: Employee Salary Analysis\n\nThe previous analysis identified Blackwell Inc as the company with the lowest salary-to-revenue percentage.\n\nThis analysis examines the salaries of employees working for Blackwell Inc.\n\nThe results are displayed in the table ordered by salary from highest to lowest to identify the company's highest paid employees\n\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T20:25:22+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true
+        },
+        "editorMode": "ace/mode/markdown",
+        "editorHide": true,
+        "tableHide": false
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-201744_1125374059",
+      "dateCreated": "2026-10-21T20:17:44+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "focus": true,
+      "dateFinished": "2026-10-21T20:25:22+0000",
+      "dateStarted": "2026-10-21T20:25:22+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "<h3>Analysis 5: Employee Salary Analysis</h3>\n<p>The previous analysis identified Blackwell Inc as the company with the lowest salary-to-revenue percentage.</p>\n<p>This analysis examines the salaries of employees working for Blackwell Inc.</p>\n<p>The results are displayed in the table ordered by salary from highest to lowest to identify the company's highest paid employees</p>\n"
+          }
+        ]
+      }
+    },
+    {
+      "user": "anonymous",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "sql"
+        },
+        "editorMode": "ace/mode/sql"
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-202510_1060529703",
+      "dateCreated": "2026-10-21T20:25:10+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "focus": true,
+      "text": "%sql\n\nSELECT\n    e.EmpID,\n    CONCAT(e.FirstName, ' ', e.LastName) AS EmployeeName,\n    e.Salary,\n    c.Name AS CompanyName\nFROM Empview e\nJOIN Companyview c\n    ON e.CompanyID = c.CompanyID\nWHERE c.Name = 'Blackwell Inc'\nORDER BY e.Salary DESC",
+      "dateUpdated": "2026-10-21T20:34:06+0000",
+      "dateFinished": "2026-10-21T20:34:07+0000",
+      "dateStarted": "2026-10-21T20:34:06+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "EmpID\tEmployeeName\tSalary\tCompanyName\n[redacted]\t[redacted]\t[redacted]\tBlackwell Inc\n[redacted]\t[redacted]\t[redacted]\tBlackwell Inc\n[redacted]\t[redacted]\t[redacted]\tBlackwell Inc\n[redacted]\t[redacted]\t[redacted]\tBlackwell Inc\n[redacted]\t[redacted]\t[redacted]\tBlackwell Inc\n[redacted]\t[redacted]\t[redacted]\tBlackwell Inc\n[redacted]\t[redacted]\t[redacted]\tBlackwell Inc\n[redacted]\t[redacted]\t[redacted]\tBlackwell Inc\n[redacted]\t[redacted]\t[redacted]\tBlackwell Inc\n[redacted]\t[redacted]\t[redacted]\tBlackwell Inc\n[redacted]\t[redacted]\t[redacted]\tBlackwell Inc\n[redacted]\t[redacted]\t[redacted]\tBlackwell Inc\n[redacted]\t[redacted]\t[redacted]\tBlackwell Inc\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%md\n**Interpretation**\n\nBlackwell Inc was identified as the company with the lowest salary-to-revenue percentage in the previous analysis.\n\nThe employee salary table shows the company's employees ordered from highest to lowest salary.\n\nThe highest recorded employee salary is [redacted], followed by [redacted] and [redacted].\n\nThese results provide insight into Backwell Inc's salary distribution and support further evalution of its payroll costs as part of the acquisition strategy.",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T20:55:15+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true
+        },
+        "editorMode": "ace/mode/markdown",
+        "editorHide": true,
+        "tableHide": false
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-203406_1747866562",
+      "dateCreated": "2026-10-21T20:34:06+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "focus": true,
+      "dateFinished": "2026-10-21T20:55:15+0000",
+      "dateStarted": "2026-10-21T20:55:15+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "<p><strong>Interpretation</strong></p>\n<p>Blackwell Inc was identified as the company with the lowest salary-to-revenue percentage in the previous analysis.</p>\n<p>The employee salary table shows the company's employees ordered from highest to lowest salary.</p>\n<p>The highest recorded employee salary is [redacted], followed by [redacted] and [redacted].</p>\n<p>These results provide insight into Backwell Inc's salary distribution and support further evalution of its payroll costs as part of the acquisition strategy.</p>\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%md\n### Analysis 6: Highest Revenue Quarter by Product Line\n\nThis analysis identifies the highest quarterly revenue achieved by a company for a particular line.\n\nSales records are grouped by company, product line, financial quarter, and year.\n\nThe results are ranked by total quarterly revenue, and only th highest-performing combination is displayed.\n\nThis helps identify outstanding revenue performance that may be relevant to potential acquisitions.",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T21:00:56+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true
+        },
+        "editorMode": "ace/mode/markdown",
+        "editorHide": true,
+        "tableHide": false
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-203959_1269196738",
+      "dateCreated": "2026-10-21T20:39:59+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "focus": true,
+      "dateFinished": "2026-10-21T21:00:56+0000",
+      "dateStarted": "2026-10-21T21:00:56+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "<h3>Analysis 6: Highest Revenue Quarter by Product Line</h3>\n<p>This analysis identifies the highest quarterly revenue achieved by a company for a particular line.</p>\n<p>Sales records are grouped by company, product line, financial quarter, and year.</p>\n<p>The results are ranked by total quarterly revenue, and only th highest-performing combination is displayed.</p>\n<p>This helps identify outstanding revenue performance that may be relevant to potential acquisitions.</p>\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%sql\n\nSELECT\n    c.Name AS CompanyName,\n    s.PRODUCTLINE AS ProductLine,\n    s.QTR_ID AS FinancialQuarter,\n    s.YEAR_ID AS FinancialYear,\n    SUM(s.REVENUE) AS QuarterlyRevenue\nFROM Salesview s\nJOIN Companyview c\n    ON s.CompanyID = c.CompanyID\nGROUP BY\n    c.Name,\n    s.PRODUCTLINE,\n    s.QTR_ID,\n    s.YEAR_ID\nORDER BY QuarterlyRevenue DESC\nLIMIT 1\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T21:22:21+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "sql",
+          "editOnDblClick": false
+        },
+        "editorMode": "ace/mode/sql"
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-210056_1477894623",
+      "dateCreated": "2026-10-21T21:00:56+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "focus": true,
+      "dateFinished": "2026-10-21T21:22:23+0000",
+      "dateStarted": "2026-10-21T21:22:21+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "CompanyName\tProductLine\tFinancialQuarter\tFinancialYear\tQuarterlyRevenue\nHumber Technology Group \tClassic Cars\t4\t2003\t85077670\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%md\n**Interpretation**\n\nHumber Technology Group achieved the highest recorded quarterly revenue for a single line.\n\nThe company generated 85,077,670 in revenue from Classic Cars during the fourth quarter of 2003.\n\nThis result highlights strong historical revenue performance in the Classic Cars category.\n\nHumber Technology Group should therefore be considered for further acquisition investigation. However, a complete profitability assessment would require additional information about operating expenses, liabilities, and acquisition costs.",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T21:32:40+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "markdown",
+          "editOnDblClick": true
+        },
+        "editorMode": "ace/mode/markdown",
+        "editorHide": true,
+        "tableHide": false
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-212221_106176017",
+      "dateCreated": "2026-10-21T21:22:21+0000",
+      "status": "FINISHED",
+      "progressUpdateIntervalMs": 500,
+      "focus": true,
+      "dateFinished": "2026-10-21T21:32:40+0000",
+      "dateStarted": "2026-10-21T21:32:40+0000",
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "HTML",
+            "data": "<p><strong>Interpretation</strong></p>\n<p>Humber Technology Group achieved the highest recorded quarterly revenue for a single line.</p>\n<p>The company generated 85,077,670 in revenue from Classic Cars during the fourth quarter of 2003.</p>\n<p>This result highlights strong historical revenue performance in the Classic Cars category.</p>\n<p>Humber Technology Group should therefore be considered for further acquisition investigation. However, a complete profitability assessment would require additional information about operating expenses, liabilities, and acquisition costs.</p>\n"
+          }
+        ]
+      }
+    },
+    {
+      "text": "%md\n",
+      "user": "anonymous",
+      "dateUpdated": "2026-10-21T21:32:39+0000",
+      "config": {
+        "colWidth": 12,
+        "enabled": true,
+        "results": {},
+        "editorSetting": {
+          "language": "scala"
+        },
+        "editorMode": "ace/mode/scala"
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "apps": [],
+      "id": "20261021-213239_1179578307",
+      "dateCreated": "2026-10-21T21:32:39+0000",
+      "status": "READY",
+      "progressUpdateIntervalMs": 500,
+      "focus": true
+    }
+  ],
+  "name": "MidTerm Exam",
+  "id": "PUBM1DTRM",
+  "angularObjects": {},
+  "config": {
+    "isZeppelinNotebookCronEnable": false,
+    "looknfeel": "default",
+    "personalizedMode": "false"
+  },
+  "info": {}
+}
