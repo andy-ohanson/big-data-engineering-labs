@@ -1,0 +1,2 @@
+count 'hbase_actor'
+get 'hbase_actor', '1'

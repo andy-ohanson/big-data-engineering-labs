@@ -1,0 +1,53 @@
+# HBase Shell — run interactively in the order shown.
+# Do not rerun CREATE on an existing reviews table.
+
+# Task 1 — Create the reviews table
+create 'reviews', 'summary', 'reviewer', 'details'
+list
+describe 'reviews'
+
+# Task 2 — Disable the reviews table
+disable 'reviews'
+is_disabled 'reviews'
+
+# Task 3 — Configure column-family versions
+alter 'reviews', {NAME => 'summary', VERSIONS => 3}
+alter 'reviews', {NAME => 'reviewer', VERSIONS => 2}
+alter 'reviews', {NAME => 'details', VERSIONS => 2}
+describe 'reviews'
+
+# Task 4 — Enable the reviews table
+enable 'reviews'
+is_enabled 'reviews'
+describe 'reviews'
+
+# Task 5 — Insert the first product
+put 'reviews', '101', 'summary:product', 'hat'
+get 'reviews', '101'
+
+# Task 6 — Scan the table
+scan 'reviews'
+
+# Task 7 — Add Chris’s review details
+put 'reviews', '101', 'summary:rating', '5'
+put 'reviews', '101', 'reviewer:name', 'Chris'
+put 'reviews', '101', 'details:comment', 'Greate Value'
+get 'reviews', '101'
+scan 'reviews'
+
+# Task 8 — Load the supplied HBase data file
+hdfs dfs -ls /user/maria_dev/hbase_assignment/
+hdfs dfs -get /user/maria_dev/hbase_assignment/hbasedata.txt ~/hbasedata.txt
+hbase shell ~/hbasedata.txt
+# In interactive HBase Shell:
+scan 'reviews'
+
+# Task 9 — Filter by reviewer:name
+scan 'reviews', {FILTER => "SingleColumnValueFilter('reviewer', 'name', =, 'binary:Tina')"}
+scan 'reviews', {COLUMNS => ['reviewer:name']}
+
+# Task 10 — Update Tina’s rating and scan
+put 'reviews', '112', 'summary:rating', '4'
+get 'reviews', '112'
+scan 'reviews'
+get 'reviews', '112', {COLUMNS => 'summary:rating', VERSIONS => 3}
